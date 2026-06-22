@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <style>
+    body {
+      
+      
+ font-family: "Poppins", sans-serif;
+  background-image: url("vecteezy_ai-generated-bookshelves-with-warm-lighting-filled-with_38511391.jpeg");
+    background-size: cover;        
+  background-position: center;   
+      display: flex;
+      
+       width: 100%;
+       height:60vh;
+      justify-content: center;
+      padding:100;
+    }
+
+    .container {
+      background: rgb(222, 204, 169);
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h1 {
+    font-family: "Poppins", sans-serif;
+      margin-bottom: 20px;
+     text-align: center;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #d5a668;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #d5a668;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    li.done {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .delete-btn {
+      color: red;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1> Daily Planner</h1>
+    <div class="input-group">
+      <input type="text" id="taskInput" placeholder="Enter your task..." />
+      <button onclick="addTask()">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    // Load tasks from localStorage on page load
+    window.onload = function () {
+      renderTasks();
+    };
+
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      const taskText = input.value.trim();
+
+      if (taskText === "") return;
+
+      const task = {
+        text: taskText,
+        done: false
+      };
+
+      const tasks = getTasks();
+      tasks.push(task);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+
+      input.value = "";
+      renderTasks();
+    }
+
+    function getTasks() {
+      return JSON.parse(localStorage.getItem("tasks")) || [];
+    }
+
+    function toggleDone(index) {
+      const tasks = getTasks();
+      tasks[index].done = !tasks[index].done;
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    function deleteTask(index) {
+      const tasks = getTasks();
+      tasks.splice(index, 1);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const taskList = document.getElementById("taskList");
+      taskList.innerHTML = "";
+
+      const tasks = getTasks();
+      tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+        li.className = task.done ? "done" : "";
+        li.innerHTML = `
+          <span onclick="toggleDone(${index})">${task.text}</span>
+          <span class="delete-btn" onclick="deleteTask(${index})">✖</span>
+        `;
+        taskList.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
